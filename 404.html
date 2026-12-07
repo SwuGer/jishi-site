@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面走丢了 · 极时助手</title>
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0b1220">
+    <style>
+        :root {
+            --bg: #0b1220;
+            --card-border: rgba(255, 255, 255, 0.14);
+            --frost-tint: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+            --text: #e8eef7;
+            --text-sub: #93a1b8;
+            --text-faint: #6b7891;
+            --accent: #38bdf8;
+            --accent-2: #2dd4bf;
+            --radius-md: 20px;
+            --shadow-soft: 0 24px 60px rgba(2, 8, 20, 0.45);
+            --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.7;
+            overflow-x: hidden; display: flex; align-items: center; justify-content: center;
+            padding: 40px 6%;
+        }
+        a { color: inherit; text-decoration: none; }
+
+        .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.55; }
+        .orb-a {
+            width: 620px; height: 480px; top: -120px; left: -100px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 62%);
+            animation: drift-a 32s var(--ease) infinite alternate;
+        }
+        .orb-b {
+            width: 700px; height: 520px; top: 8%; right: -160px;
+            background: radial-gradient(circle, rgba(45, 212, 191, 0.14), transparent 62%);
+            animation: drift-b 36s var(--ease) infinite alternate;
+        }
+        @keyframes drift-a { from { transform: translate(0, 0); } to { transform: translate(22px, 16px); } }
+        @keyframes drift-b { from { transform: translate(0, 0); } to { transform: translate(-18px, 20px); } }
+        .glow::after {
+            content: ""; position: absolute; inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 26px 26px; opacity: 0.35;
+        }
+        .clock-ring { position: absolute; left: -150px; top: 12%; width: 300px; height: 300px; color: rgba(56, 189, 248, 0.06); }
+        .clock-ring svg { display: block; width: 100%; height: 100%; }
+        .ring-tick { stroke: currentColor; stroke-width: 1; }
+        .ring-circle { fill: none; stroke: currentColor; stroke-width: 1; }
+
+        .card {
+            position: relative; max-width: 520px; width: 100%; text-align: center;
+            background: var(--frost-tint);
+            backdrop-filter: blur(28px) saturate(150%);
+            -webkit-backdrop-filter: blur(28px) saturate(150%);
+            border: 1px solid var(--card-border); border-radius: var(--radius-md);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), var(--shadow-soft);
+            padding: 52px 36px;
+        }
+        .code {
+            font-size: clamp(3rem, 10vw, 4.5rem); font-weight: 800; letter-spacing: 2px;
+            background: linear-gradient(120deg, var(--accent), var(--accent-2), var(--accent));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            margin-bottom: 14px;
+        }
+        h1 { font-size: 1.4rem; margin-bottom: 12px; }
+        p { color: var(--text-sub); font-size: 0.98rem; margin-bottom: 32px; }
+        .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary {
+            padding: 14px 30px; border-radius: 999px; font-weight: 600; font-size: 0.95rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06121d;
+            transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(56, 189, 248, 0.35); }
+        .btn-ghost {
+            padding: 14px 30px; border-radius: 999px; font-weight: 500; font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.08); border: 1px solid var(--card-border); color: var(--text);
+            transition: transform 0.2s var(--ease), background 0.2s ease;
+        }
+        .btn-ghost:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); }
+        .foot { margin-top: 26px; color: var(--text-faint); font-size: 0.82rem; }
+
+        @media (max-width: 760px) {
+            .card { padding: 40px 24px; }
+            .actions { flex-direction: column; align-items: stretch; }
+            .btn-primary, .btn-ghost { width: 100%; text-align: center; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow">
+        <span class="orb orb-a"></span>
+        <span class="orb orb-b"></span>
+        <span class="clock-ring">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="ring-circle" cx="100" cy="100" r="92"/>
+                <g class="ring-tick">
+                    <line x1="100" y1="8" x2="100" y2="18"/>
+                    <line x1="146" y1="20.3" x2="143" y2="25.4"/>
+                    <line x1="179.7" y1="54" x2="174.6" y2="57"/>
+                    <line x1="192" y1="100" x2="182" y2="100"/>
+                    <line x1="179.7" y1="146" x2="174.6" y2="143"/>
+                    <line x1="146" y1="179.7" x2="143" y2="174.6"/>
+                    <line x1="100" y1="192" x2="100" y2="182"/>
+                    <line x1="54" y1="179.7" x2="57" y2="174.6"/>
+                    <line x1="20.3" y1="146" x2="25.4" y2="143"/>
+                    <line x1="8" y1="100" x2="18" y2="100"/>
+                    <line x1="20.3" y1="54" x2="25.4" y2="57"/>
+                    <line x1="54" y1="20.3" x2="57" y2="25.4"/>
+                </g>
+            </svg>
+        </span>
+    </div>
+
+    <main class="card">
+        <div class="code">404</div>
+        <h1>这条路径暂时找不到</h1>
+        <p>页面可能已被移动或链接有误，回到主页继续下载极时助手。</p>
+        <div class="actions">
+            <a class="btn-primary" href="https://swuger.github.io/jishi-site/">返回主页</a>
+            <a class="btn-ghost" href="mailto:swuger-xu@foxmail.com">联系反馈</a>
+        </div>
+        <div class="foot">© 2026 极时助手 · SwuGer</div>
+    </main>
+</body>
+</html>
