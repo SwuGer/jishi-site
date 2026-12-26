@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://swuger.github.io/jishi-site/sitemap.xml
