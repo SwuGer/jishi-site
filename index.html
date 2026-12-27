@@ -990,14 +990,14 @@
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13 4 19l-1-7 16-6 1 7z"/><path d="m9 7 6 8"/></svg>
                                 <span>当前版本</span>
                             </div>
-                            <div class="v" id="metaVersion">v3.0.0</div>
+                            <div class="v" id="metaVersion">v3.0.1</div>
                         </div>
                         <div class="meta-item glass">
                             <div class="k">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                                 <span>更新日期</span>
                             </div>
-                            <div class="v" id="metaDate">—</div>
+                            <div class="v" id="metaDate">2026年12月27日</div>
                         </div>
                         <div class="meta-item glass">
                             <div class="k">
@@ -1154,8 +1154,17 @@
             <div class="changelog-list">
                 <div class="log-entry glass reveal">
                     <div class="log-head">
-                        <span class="log-version">v3.0.0</span>
+                        <span class="log-version">v3.0.1</span>
                         <span class="log-badge">最新版本</span>
+                    </div>
+                    <ul>
+                        <li>修复部分环境下的兼容性问题，在不同配置的电脑上运行更稳妥。</li>
+                        <li>优化若干细节体验，减少偶发异常，整体使用更顺畅。</li>
+                    </ul>
+                </div>
+                <div class="log-entry glass reveal">
+                    <div class="log-head">
+                        <span class="log-version">v3.0.0</span>
                     </div>
                     <ul>
                         <li>全新四套界面基调：宣纸浅、墨深、极简时代、羊帆启航，在设置中随心切换。</li>
@@ -1415,8 +1424,8 @@
 
         /* 兜底版本：接口不可用 / 离线 / 限流时保持这组静态信息，避免白屏 */
         const FALLBACK = {
-            version: "v3.0.0",
-            date: "2026年12月26日",
+            version: "v3.0.1",
+            date: "2026年12月27日",
             assetName: "",
             sizeLabel: "约 5.8 MB",
             url: RELEASES_URL
